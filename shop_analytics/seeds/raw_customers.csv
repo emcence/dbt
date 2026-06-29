@@ -1,0 +1,9 @@
+id,first_name,last_name,email,country,signup_date
+1,Alice,Johnson,alice@example.com,US,2024-01-15
+2,Bob,Smith,bob@example.com,UK,2024-02-03
+3,Carol,White,carol@example.com,US,2024-02-20
+4,David,Brown,david@example.com,DE,2024-03-10
+5,Eva,Davis,eva@example.com,US,2024-03-25
+6,Frank,Miller,frank@example.com,FR,2024-04-01
+7,Grace,Wilson,grace@example.com,UK,2024-04-18
+8,Henry,Moore,henry@example.com,AU,2024-05-05

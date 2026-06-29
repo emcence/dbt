@@ -1,0 +1,13 @@
+
+    
+    
+    
+    create table "shop_analytics"."main"."raw_orders" ("id" integer,"customer_id" integer,"order_date" date,"status" text,"amount" float8)
+  ;
+    -- dbt seed --
+    
+          COPY "shop_analytics"."main"."raw_orders" FROM '/Users/emilijapetreska/projects/dbt/shop_analytics/seeds/raw_orders.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

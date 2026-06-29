@@ -1,0 +1,7 @@
+shop_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: shop_analytics.duckdb
+      threads: 4

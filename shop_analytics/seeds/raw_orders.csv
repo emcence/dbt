@@ -1,0 +1,16 @@
+id,customer_id,order_date,status,amount
+1,1,2024-02-01,completed,120.50
+2,3,2024-02-15,completed,89.99
+3,1,2024-03-05,completed,45.00
+4,5,2024-03-12,shipped,230.00
+5,2,2024-03-20,completed,67.50
+6,4,2024-04-02,cancelled,150.00
+7,3,2024-04-10,completed,310.75
+8,6,2024-04-22,shipped,55.25
+9,1,2024-05-01,completed,99.00
+10,7,2024-05-08,completed,188.40
+11,5,2024-05-15,completed,42.00
+12,8,2024-05-20,pending,75.00
+13,2,2024-06-01,completed,130.00
+14,3,2024-06-10,completed,200.00
+15,1,2024-06-18,shipped,95.50

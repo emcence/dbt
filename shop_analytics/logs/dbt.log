@@ -1,0 +1,1152 @@
+[0m20:53:12.467943 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10adda510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a976cc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bc2f740>]}
+
+
+============================== 20:53:12.471133 | 41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9 ==============================
+[0m20:53:12.471133 [info ] [MainThread]: Running with dbt=1.11.11
+[0m20:53:12.471537 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'no_print': 'None', 'printer_width': '80', 'log_cache_events': 'False', 'version_check': 'True', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'empty': 'None', 'write_json': 'True', 'target_path': 'None', 'indirect_selection': 'eager', 'partial_parse': 'True', 'fail_fast': 'False', 'static_parser': 'True', 'warn_error': 'None', 'debug': 'False', 'use_experimental_parser': 'False', 'log_path': '/Users/emilijapetreska/projects/dbt/shop_analytics/logs', 'log_format': 'default', 'profiles_dir': '.', 'quiet': 'False', 'invocation_command': 'dbt seed --profiles-dir .'}
+[0m20:53:13.410189 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bd5f7d0>]}
+[0m20:53:13.440549 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bd13380>]}
+[0m20:53:13.442395 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m20:53:13.511309 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m20:53:13.511786 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m20:53:13.512010 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bd31910>]}
+[0m20:53:14.176134 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `relationships` defined on 'stg_orders' in
+package 'shop_analytics' (models/staging/schema.yml). Arguments to generic tests
+should be nested under the `arguments` property.
+[0m20:53:14.176472 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10be40590>]}
+[0m20:53:14.238033 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c313710>]}
+[0m20:53:14.284691 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/manifest.json
+[0m20:53:14.286310 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/semantic_manifest.json
+[0m20:53:14.297533 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c69a6f0>]}
+[0m20:53:14.297799 [info ] [MainThread]: Found 3 models, 2 seeds, 11 data tests, 485 macros
+[0m20:53:14.297971 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bef2090>]}
+[0m20:53:14.298891 [info ] [MainThread]: 
+[0m20:53:14.299078 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:53:14.299218 [info ] [MainThread]: 
+[0m20:53:14.299451 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m20:53:14.301532 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_shop_analytics'
+[0m20:53:14.332228 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics"
+[0m20:53:14.332455 [debug] [ThreadPool]: On list_shop_analytics: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "list_shop_analytics"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"shop_analytics"'
+    
+  
+  
+[0m20:53:14.332620 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:53:14.340775 [debug] [ThreadPool]: SQL status: OK in 0.008 seconds
+[0m20:53:14.341459 [debug] [ThreadPool]: On list_shop_analytics: Close
+[0m20:53:14.341881 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_shop_analytics, now create_shop_analytics_main)
+[0m20:53:14.342216 [debug] [ThreadPool]: Creating schema "database: "shop_analytics"
+schema: "main"
+"
+[0m20:53:14.345675 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:14.345888 [debug] [ThreadPool]: On create_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "create_shop_analytics_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='shop_analytics'
+        and type='sqlite'
+    
+  
+[0m20:53:14.346032 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:53:14.346561 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m20:53:14.347180 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:14.347328 [debug] [ThreadPool]: On create_shop_analytics_main: BEGIN
+[0m20:53:14.347527 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:14.347654 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:14.347782 [debug] [ThreadPool]: On create_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "create_shop_analytics_main"} */
+
+    
+    
+        create schema if not exists "shop_analytics"."main"
+    
+[0m20:53:14.348025 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:14.348375 [debug] [ThreadPool]: On create_shop_analytics_main: COMMIT
+[0m20:53:14.348512 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:14.348633 [debug] [ThreadPool]: On create_shop_analytics_main: COMMIT
+[0m20:53:14.348820 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:14.348955 [debug] [ThreadPool]: On create_shop_analytics_main: Close
+[0m20:53:14.349619 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_shop_analytics_main, now list_shop_analytics_main)
+[0m20:53:14.352560 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics_main"
+[0m20:53:14.352741 [debug] [ThreadPool]: On list_shop_analytics_main: BEGIN
+[0m20:53:14.352879 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:53:14.353101 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:14.353235 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics_main"
+[0m20:53:14.353367 [debug] [ThreadPool]: On list_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "list_shop_analytics_main"} */
+select
+      'shop_analytics' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'shop_analytics'
+  
+[0m20:53:14.355049 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m20:53:14.355606 [debug] [ThreadPool]: On list_shop_analytics_main: ROLLBACK
+[0m20:53:14.356573 [debug] [ThreadPool]: Failed to rollback 'list_shop_analytics_main'
+[0m20:53:14.356838 [debug] [ThreadPool]: On list_shop_analytics_main: Close
+[0m20:53:14.357294 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bd13fe0>]}
+[0m20:53:14.357632 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:14.357848 [debug] [MainThread]: On master: BEGIN
+[0m20:53:14.357983 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:53:14.358206 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:14.358351 [debug] [MainThread]: On master: COMMIT
+[0m20:53:14.358488 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:14.358610 [debug] [MainThread]: On master: COMMIT
+[0m20:53:14.358845 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:14.359044 [debug] [MainThread]: On master: Close
+[0m20:53:14.361978 [debug] [Thread-1 (]: Began running node seed.shop_analytics.raw_customers
+[0m20:53:14.362211 [debug] [Thread-2 (]: Began running node seed.shop_analytics.raw_orders
+[0m20:53:14.362485 [info ] [Thread-1 (]: 1 of 2 START seed file main.raw_customers ...................................... [RUN]
+[0m20:53:14.362790 [info ] [Thread-2 (]: 2 of 2 START seed file main.raw_orders ......................................... [RUN]
+[0m20:53:14.363085 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_shop_analytics_main, now seed.shop_analytics.raw_customers)
+[0m20:53:14.363344 [debug] [Thread-2 (]: Acquiring new duckdb connection 'seed.shop_analytics.raw_orders'
+[0m20:53:14.363538 [debug] [Thread-1 (]: Began compiling node seed.shop_analytics.raw_customers
+[0m20:53:14.363720 [debug] [Thread-2 (]: Began compiling node seed.shop_analytics.raw_orders
+[0m20:53:14.363912 [debug] [Thread-1 (]: Began executing node seed.shop_analytics.raw_customers
+[0m20:53:14.364085 [debug] [Thread-2 (]: Began executing node seed.shop_analytics.raw_orders
+[0m20:53:14.378593 [debug] [Thread-1 (]: Using duckdb connection "seed.shop_analytics.raw_customers"
+[0m20:53:14.379172 [debug] [Thread-1 (]: On seed.shop_analytics.raw_customers: BEGIN
+[0m20:53:14.379736 [debug] [Thread-2 (]: Using duckdb connection "seed.shop_analytics.raw_orders"
+[0m20:53:14.379931 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:53:14.380113 [debug] [Thread-2 (]: On seed.shop_analytics.raw_orders: BEGIN
+[0m20:53:14.380425 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m20:53:14.380656 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m20:53:14.380827 [debug] [Thread-1 (]: Using duckdb connection "seed.shop_analytics.raw_customers"
+[0m20:53:14.380990 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:53:14.381155 [debug] [Thread-1 (]: On seed.shop_analytics.raw_customers: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "seed.shop_analytics.raw_customers"} */
+
+    create table "shop_analytics"."main"."raw_customers" ("id" integer,"first_name" text,"last_name" text,"email" text,"country" text,"signup_date" date)
+  
+[0m20:53:14.381334 [debug] [Thread-2 (]: Using duckdb connection "seed.shop_analytics.raw_orders"
+[0m20:53:14.381574 [debug] [Thread-2 (]: On seed.shop_analytics.raw_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "seed.shop_analytics.raw_orders"} */
+
+    create table "shop_analytics"."main"."raw_orders" ("id" integer,"customer_id" integer,"order_date" date,"status" text,"amount" float8)
+  
+[0m20:53:14.381872 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m20:53:14.387028 [debug] [Thread-1 (]: Using duckdb connection "seed.shop_analytics.raw_customers"
+[0m20:53:14.387266 [debug] [Thread-2 (]: SQL status: OK in 0.005 seconds
+[0m20:53:14.387459 [debug] [Thread-1 (]: On seed.shop_analytics.raw_customers: 
+          COPY "shop_analytics"."main"."raw_customers" FROM '/Users/emilijapetreska/projects/dbt/shop_analytics/seeds/raw_customers.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        ...
+[0m20:53:14.388094 [debug] [Thread-2 (]: Using duckdb connection "seed.shop_analytics.raw_orders"
+[0m20:53:14.388368 [debug] [Thread-2 (]: On seed.shop_analytics.raw_orders: 
+          COPY "shop_analytics"."main"."raw_orders" FROM '/Users/emilijapetreska/projects/dbt/shop_analytics/seeds/raw_orders.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        ...
+[0m20:53:14.391526 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m20:53:14.391728 [debug] [Thread-2 (]: SQL status: OK in 0.003 seconds
+[0m20:53:14.394588 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.shop_analytics.raw_customers"
+[0m20:53:14.394955 [debug] [Thread-2 (]: Writing runtime SQL for node "seed.shop_analytics.raw_orders"
+[0m20:53:14.403528 [debug] [Thread-2 (]: On seed.shop_analytics.raw_orders: COMMIT
+[0m20:53:14.404145 [debug] [Thread-1 (]: On seed.shop_analytics.raw_customers: COMMIT
+[0m20:53:14.404371 [debug] [Thread-2 (]: Using duckdb connection "seed.shop_analytics.raw_orders"
+[0m20:53:14.404576 [debug] [Thread-1 (]: Using duckdb connection "seed.shop_analytics.raw_customers"
+[0m20:53:14.404777 [debug] [Thread-2 (]: On seed.shop_analytics.raw_orders: COMMIT
+[0m20:53:14.404945 [debug] [Thread-1 (]: On seed.shop_analytics.raw_customers: COMMIT
+[0m20:53:14.405522 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m20:53:14.406399 [debug] [Thread-2 (]: On seed.shop_analytics.raw_orders: Close
+[0m20:53:14.406577 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m20:53:14.407202 [debug] [Thread-1 (]: On seed.shop_analytics.raw_customers: Close
+[0m20:53:14.407998 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ca989b0>]}
+[0m20:53:14.408164 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '41c22ead-23bf-4e7b-ad4c-b8deb5ecbab9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c21e8d0>]}
+[0m20:53:14.408442 [info ] [Thread-2 (]: 2 of 2 OK loaded seed file main.raw_orders ..................................... [[32mINSERT 15[0m in 0.04s]
+[0m20:53:14.408683 [info ] [Thread-1 (]: 1 of 2 OK loaded seed file main.raw_customers .................................. [[32mINSERT 8[0m in 0.04s]
+[0m20:53:14.408945 [debug] [Thread-2 (]: Finished running node seed.shop_analytics.raw_orders
+[0m20:53:14.409188 [debug] [Thread-1 (]: Finished running node seed.shop_analytics.raw_customers
+[0m20:53:14.409851 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:14.410000 [debug] [MainThread]: On master: BEGIN
+[0m20:53:14.410179 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:53:14.410495 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:14.410651 [debug] [MainThread]: On master: COMMIT
+[0m20:53:14.410789 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:14.410914 [debug] [MainThread]: On master: COMMIT
+[0m20:53:14.411110 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:14.411276 [debug] [MainThread]: On master: Close
+[0m20:53:14.411468 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:53:14.411601 [debug] [MainThread]: Connection 'seed.shop_analytics.raw_customers' was properly closed.
+[0m20:53:14.411724 [debug] [MainThread]: Connection 'seed.shop_analytics.raw_orders' was properly closed.
+[0m20:53:14.411876 [info ] [MainThread]: 
+[0m20:53:14.412026 [info ] [MainThread]: Finished running 2 seeds in 0 hours 0 minutes and 0.11 seconds (0.11s).
+[0m20:53:14.412388 [debug] [MainThread]: Command end result
+[0m20:53:14.463443 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/manifest.json
+[0m20:53:14.464528 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/semantic_manifest.json
+[0m20:53:14.467116 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/emilijapetreska/projects/dbt/shop_analytics/target/run_results.json
+[0m20:53:14.467282 [info ] [MainThread]: 
+[0m20:53:14.467467 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:53:14.467608 [info ] [MainThread]: 
+[0m20:53:14.467760 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+[0m20:53:14.468006 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 3 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m20:53:14.474222 [debug] [MainThread]: Resource report: {"command_name": "seed", "command_success": true, "command_wall_clock_time": 2.0528016, "process_in_blocks": "0", "process_kernel_time": 0.310787, "process_mem_max_rss": "166445056", "process_out_blocks": "0", "process_user_time": 1.871589}
+[0m20:53:14.474614 [debug] [MainThread]: Command `dbt seed` succeeded at 20:53:14.474545 after 2.05 seconds
+[0m20:53:14.474846 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b867e60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c47dfd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c47dc70>]}
+[0m20:53:14.475061 [debug] [MainThread]: Flushing usage events
+[0m20:53:15.025981 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:53:44.909200 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b6e5220>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9a3aa0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9a3800>]}
+
+
+============================== 20:53:44.912542 | 53b3c451-09a2-4a82-ae52-3fae52ce8968 ==============================
+[0m20:53:44.912542 [info ] [MainThread]: Running with dbt=1.11.11
+[0m20:53:44.913003 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'target_path': 'None', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': '/Users/emilijapetreska/projects/dbt/shop_analytics/logs', 'debug': 'False', 'write_json': 'True', 'version_check': 'True', 'printer_width': '80', 'no_print': 'None', 'empty': 'False', 'partial_parse': 'True', 'fail_fast': 'False', 'warn_error': 'None', 'invocation_command': 'dbt run --profiles-dir .', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'log_format': 'default', 'introspect': 'True', 'profiles_dir': '.', 'static_parser': 'True'}
+[0m20:53:45.117330 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bae0980>]}
+[0m20:53:45.147931 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108fad9d0>]}
+[0m20:53:45.149530 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m20:53:45.216244 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m20:53:45.299681 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m20:53:45.300209 [debug] [MainThread]: Partial parsing: updated file: shop_analytics://models/staging/schema.yml
+[0m20:53:45.472632 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on 'stg_orders' in
+package 'shop_analytics' (models/staging/schema.yml). Arguments to generic tests
+should be nested under the `arguments` property.
+[0m20:53:45.472973 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c0ced50>]}
+[0m20:53:45.538938 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1f90d0>]}
+[0m20:53:45.581689 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/manifest.json
+[0m20:53:45.583297 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/semantic_manifest.json
+[0m20:53:45.590440 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c033a70>]}
+[0m20:53:45.590782 [info ] [MainThread]: Found 3 models, 2 seeds, 11 data tests, 485 macros
+[0m20:53:45.590974 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c0112b0>]}
+[0m20:53:45.591934 [info ] [MainThread]: 
+[0m20:53:45.592125 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:53:45.592271 [info ] [MainThread]: 
+[0m20:53:45.592528 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m20:53:45.594787 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_shop_analytics'
+[0m20:53:45.626994 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics"
+[0m20:53:45.627272 [debug] [ThreadPool]: On list_shop_analytics: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "list_shop_analytics"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"shop_analytics"'
+    
+  
+  
+[0m20:53:45.627442 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:53:45.643275 [debug] [ThreadPool]: SQL status: OK in 0.016 seconds
+[0m20:53:45.644305 [debug] [ThreadPool]: On list_shop_analytics: Close
+[0m20:53:45.644692 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_shop_analytics, now create_shop_analytics_main)
+[0m20:53:45.645038 [debug] [ThreadPool]: Creating schema "database: "shop_analytics"
+schema: "main"
+"
+[0m20:53:45.648422 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:45.648636 [debug] [ThreadPool]: On create_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "create_shop_analytics_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='shop_analytics'
+        and type='sqlite'
+    
+  
+[0m20:53:45.648798 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:53:45.649489 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m20:53:45.650162 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:45.650309 [debug] [ThreadPool]: On create_shop_analytics_main: BEGIN
+[0m20:53:45.650540 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:45.650727 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:45.650877 [debug] [ThreadPool]: On create_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "create_shop_analytics_main"} */
+
+    
+    
+        create schema if not exists "shop_analytics"."main"
+    
+[0m20:53:45.651293 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:45.651788 [debug] [ThreadPool]: On create_shop_analytics_main: COMMIT
+[0m20:53:45.651949 [debug] [ThreadPool]: Using duckdb connection "create_shop_analytics_main"
+[0m20:53:45.652096 [debug] [ThreadPool]: On create_shop_analytics_main: COMMIT
+[0m20:53:45.652314 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:45.652457 [debug] [ThreadPool]: On create_shop_analytics_main: Close
+[0m20:53:45.653155 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_shop_analytics_main, now list_shop_analytics_main)
+[0m20:53:45.656225 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics_main"
+[0m20:53:45.656437 [debug] [ThreadPool]: On list_shop_analytics_main: BEGIN
+[0m20:53:45.656576 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m20:53:45.656844 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m20:53:45.656973 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics_main"
+[0m20:53:45.657108 [debug] [ThreadPool]: On list_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "list_shop_analytics_main"} */
+select
+      'shop_analytics' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'shop_analytics'
+  
+[0m20:53:45.660023 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m20:53:45.660731 [debug] [ThreadPool]: On list_shop_analytics_main: ROLLBACK
+[0m20:53:45.661684 [debug] [ThreadPool]: Failed to rollback 'list_shop_analytics_main'
+[0m20:53:45.661871 [debug] [ThreadPool]: On list_shop_analytics_main: Close
+[0m20:53:45.662503 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10baa99a0>]}
+[0m20:53:45.662726 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:45.662869 [debug] [MainThread]: On master: BEGIN
+[0m20:53:45.662998 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:53:45.663235 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:45.663364 [debug] [MainThread]: On master: COMMIT
+[0m20:53:45.663488 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:45.663609 [debug] [MainThread]: On master: COMMIT
+[0m20:53:45.663780 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:45.663909 [debug] [MainThread]: On master: Close
+[0m20:53:45.665301 [debug] [Thread-1 (]: Began running node model.shop_analytics.stg_customers
+[0m20:53:45.665547 [debug] [Thread-2 (]: Began running node model.shop_analytics.stg_orders
+[0m20:53:45.665822 [info ] [Thread-1 (]: 1 of 3 START sql view model main.stg_customers ................................. [RUN]
+[0m20:53:45.666040 [info ] [Thread-2 (]: 2 of 3 START sql view model main.stg_orders .................................... [RUN]
+[0m20:53:45.666359 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_shop_analytics_main, now model.shop_analytics.stg_customers)
+[0m20:53:45.666607 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.shop_analytics.stg_orders'
+[0m20:53:45.666785 [debug] [Thread-1 (]: Began compiling node model.shop_analytics.stg_customers
+[0m20:53:45.666954 [debug] [Thread-2 (]: Began compiling node model.shop_analytics.stg_orders
+[0m20:53:45.670620 [debug] [Thread-1 (]: Writing injected SQL for node "model.shop_analytics.stg_customers"
+[0m20:53:45.672260 [debug] [Thread-2 (]: Writing injected SQL for node "model.shop_analytics.stg_orders"
+[0m20:53:45.672914 [debug] [Thread-1 (]: Began executing node model.shop_analytics.stg_customers
+[0m20:53:45.673136 [debug] [Thread-2 (]: Began executing node model.shop_analytics.stg_orders
+[0m20:53:45.688867 [debug] [Thread-1 (]: Writing runtime sql for node "model.shop_analytics.stg_customers"
+[0m20:53:45.690843 [debug] [Thread-2 (]: Writing runtime sql for node "model.shop_analytics.stg_orders"
+[0m20:53:45.691446 [debug] [Thread-2 (]: Using duckdb connection "model.shop_analytics.stg_orders"
+[0m20:53:45.691667 [debug] [Thread-1 (]: Using duckdb connection "model.shop_analytics.stg_customers"
+[0m20:53:45.691845 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: BEGIN
+[0m20:53:45.692094 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: BEGIN
+[0m20:53:45.692318 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m20:53:45.692492 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:53:45.692905 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:53:45.693126 [debug] [Thread-2 (]: Using duckdb connection "model.shop_analytics.stg_orders"
+[0m20:53:45.693321 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m20:53:45.693530 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.stg_orders"} */
+
+  
+  create view "shop_analytics"."main"."stg_orders__dbt_tmp" as (
+    with source as (
+    select * from "shop_analytics"."main"."raw_orders"
+),
+
+renamed as (
+    select
+        id                          as order_id,
+        customer_id,
+        cast(order_date as date)    as order_date,
+        status,
+        cast(amount as decimal)     as amount,
+        status = 'completed'        as is_completed
+    from source
+)
+
+select * from renamed
+  );
+
+[0m20:53:45.693735 [debug] [Thread-1 (]: Using duckdb connection "model.shop_analytics.stg_customers"
+[0m20:53:45.694260 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.stg_customers"} */
+
+  
+  create view "shop_analytics"."main"."stg_customers__dbt_tmp" as (
+    with source as (
+    select * from "shop_analytics"."main"."raw_customers"
+),
+
+renamed as (
+    select
+        id                              as customer_id,
+        first_name,
+        last_name,
+        first_name || ' ' || last_name  as full_name,
+        lower(email)                    as email,
+        country,
+        cast(signup_date as date)       as signup_date
+    from source
+)
+
+select * from renamed
+  );
+
+[0m20:53:45.694520 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:53:45.697493 [debug] [Thread-2 (]: Using duckdb connection "model.shop_analytics.stg_orders"
+[0m20:53:45.697704 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.stg_orders"} */
+alter view "shop_analytics"."main"."stg_orders__dbt_tmp" rename to "stg_orders"
+[0m20:53:45.697911 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m20:53:45.699601 [debug] [Thread-1 (]: Using duckdb connection "model.shop_analytics.stg_customers"
+[0m20:53:45.699814 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.stg_customers"} */
+alter view "shop_analytics"."main"."stg_customers__dbt_tmp" rename to "stg_customers"
+[0m20:53:45.700026 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m20:53:45.705947 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: COMMIT
+[0m20:53:45.706227 [debug] [Thread-2 (]: Using duckdb connection "model.shop_analytics.stg_orders"
+[0m20:53:45.706574 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m20:53:45.706805 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: COMMIT
+[0m20:53:45.707609 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: COMMIT
+[0m20:53:45.707881 [debug] [Thread-1 (]: Using duckdb connection "model.shop_analytics.stg_customers"
+[0m20:53:45.708059 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: COMMIT
+[0m20:53:45.708698 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:53:45.711623 [debug] [Thread-2 (]: Using duckdb connection "model.shop_analytics.stg_orders"
+[0m20:53:45.711812 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m20:53:45.711984 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.stg_orders"} */
+
+      drop view if exists "shop_analytics"."main"."stg_orders__dbt_backup" cascade
+    
+[0m20:53:45.713061 [debug] [Thread-1 (]: Using duckdb connection "model.shop_analytics.stg_customers"
+[0m20:53:45.713492 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.stg_customers"} */
+
+      drop view if exists "shop_analytics"."main"."stg_customers__dbt_backup" cascade
+    
+[0m20:53:45.713691 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m20:53:45.714846 [debug] [Thread-2 (]: On model.shop_analytics.stg_orders: Close
+[0m20:53:45.715057 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m20:53:45.716305 [debug] [Thread-1 (]: On model.shop_analytics.stg_customers: Close
+[0m20:53:45.716906 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c595b50>]}
+[0m20:53:45.717138 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c595a90>]}
+[0m20:53:45.717505 [info ] [Thread-2 (]: 2 of 3 OK created sql view model main.stg_orders ............................... [[32mOK[0m in 0.05s]
+[0m20:53:45.718110 [debug] [Thread-2 (]: Finished running node model.shop_analytics.stg_orders
+[0m20:53:45.717832 [info ] [Thread-1 (]: 1 of 3 OK created sql view model main.stg_customers ............................ [[32mOK[0m in 0.05s]
+[0m20:53:45.718503 [debug] [Thread-1 (]: Finished running node model.shop_analytics.stg_customers
+[0m20:53:45.718867 [debug] [Thread-4 (]: Began running node model.shop_analytics.customer_orders
+[0m20:53:45.719148 [info ] [Thread-4 (]: 3 of 3 START sql table model main.customer_orders .............................. [RUN]
+[0m20:53:45.719416 [debug] [Thread-4 (]: Acquiring new duckdb connection 'model.shop_analytics.customer_orders'
+[0m20:53:45.719591 [debug] [Thread-4 (]: Began compiling node model.shop_analytics.customer_orders
+[0m20:53:45.721195 [debug] [Thread-4 (]: Writing injected SQL for node "model.shop_analytics.customer_orders"
+[0m20:53:45.721622 [debug] [Thread-4 (]: Began executing node model.shop_analytics.customer_orders
+[0m20:53:45.730829 [debug] [Thread-4 (]: Writing runtime sql for node "model.shop_analytics.customer_orders"
+[0m20:53:45.731372 [debug] [Thread-4 (]: Using duckdb connection "model.shop_analytics.customer_orders"
+[0m20:53:45.731613 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: BEGIN
+[0m20:53:45.731778 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m20:53:45.732079 [debug] [Thread-4 (]: SQL status: OK in 0.000 seconds
+[0m20:53:45.732230 [debug] [Thread-4 (]: Using duckdb connection "model.shop_analytics.customer_orders"
+[0m20:53:45.732416 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.customer_orders"} */
+
+  
+    
+    
+
+    create  table
+      "shop_analytics"."main"."customer_orders__dbt_tmp"
+  
+    as (
+      with customers as (
+    select * from "shop_analytics"."main"."stg_customers"
+),
+
+orders as (
+    select * from "shop_analytics"."main"."stg_orders"
+),
+
+order_summary as (
+    select
+        customer_id,
+        count(*)                                        as total_orders,
+        count(*) filter (where is_completed)            as completed_orders,
+        sum(amount) filter (where is_completed)         as total_spent,
+        min(order_date)                                 as first_order_date,
+        max(order_date)                                 as most_recent_order_date
+    from orders
+    group by customer_id
+),
+
+final as (
+    select
+        c.customer_id,
+        c.full_name,
+        c.email,
+        c.country,
+        c.signup_date,
+        coalesce(o.total_orders, 0)         as total_orders,
+        coalesce(o.completed_orders, 0)     as completed_orders,
+        coalesce(o.total_spent, 0)          as total_spent,
+        o.first_order_date,
+        o.most_recent_order_date,
+        case
+            when o.total_spent >= 500   then 'vip'
+            when o.total_spent >= 200   then 'regular'
+            when o.total_spent > 0      then 'new'
+            else                             'no_orders'
+        end                                 as customer_segment
+    from customers c
+    left join order_summary o using (customer_id)
+)
+
+select * from final
+    );
+  
+  
+[0m20:53:45.744846 [debug] [Thread-4 (]: SQL status: OK in 0.012 seconds
+[0m20:53:45.746284 [debug] [Thread-4 (]: Using duckdb connection "model.shop_analytics.customer_orders"
+[0m20:53:45.746462 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.customer_orders"} */
+alter table "shop_analytics"."main"."customer_orders__dbt_tmp" rename to "customer_orders"
+[0m20:53:45.746784 [debug] [Thread-4 (]: SQL status: OK in 0.000 seconds
+[0m20:53:45.749841 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: COMMIT
+[0m20:53:45.750031 [debug] [Thread-4 (]: Using duckdb connection "model.shop_analytics.customer_orders"
+[0m20:53:45.750193 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: COMMIT
+[0m20:53:45.750907 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m20:53:45.752321 [debug] [Thread-4 (]: Using duckdb connection "model.shop_analytics.customer_orders"
+[0m20:53:45.752511 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "model.shop_analytics.customer_orders"} */
+
+      drop table if exists "shop_analytics"."main"."customer_orders__dbt_backup" cascade
+    
+[0m20:53:45.752810 [debug] [Thread-4 (]: SQL status: OK in 0.000 seconds
+[0m20:53:45.753473 [debug] [Thread-4 (]: On model.shop_analytics.customer_orders: Close
+[0m20:53:45.753756 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '53b3c451-09a2-4a82-ae52-3fae52ce8968', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c5fddf0>]}
+[0m20:53:45.754057 [info ] [Thread-4 (]: 3 of 3 OK created sql table model main.customer_orders ......................... [[32mOK[0m in 0.03s]
+[0m20:53:45.754309 [debug] [Thread-4 (]: Finished running node model.shop_analytics.customer_orders
+[0m20:53:45.754882 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:45.755063 [debug] [MainThread]: On master: BEGIN
+[0m20:53:45.755214 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:53:45.755481 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:45.755663 [debug] [MainThread]: On master: COMMIT
+[0m20:53:45.755803 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:53:45.755934 [debug] [MainThread]: On master: COMMIT
+[0m20:53:45.756163 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:53:45.756344 [debug] [MainThread]: On master: Close
+[0m20:53:45.756541 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:53:45.756669 [debug] [MainThread]: Connection 'model.shop_analytics.stg_customers' was properly closed.
+[0m20:53:45.756787 [debug] [MainThread]: Connection 'model.shop_analytics.stg_orders' was properly closed.
+[0m20:53:45.756903 [debug] [MainThread]: Connection 'model.shop_analytics.customer_orders' was properly closed.
+[0m20:53:45.757068 [info ] [MainThread]: 
+[0m20:53:45.757228 [info ] [MainThread]: Finished running 1 table model, 2 view models in 0 hours 0 minutes and 0.16 seconds (0.16s).
+[0m20:53:45.757626 [debug] [MainThread]: Command end result
+[0m20:53:45.772164 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/manifest.json
+[0m20:53:45.773566 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/semantic_manifest.json
+[0m20:53:45.776702 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/emilijapetreska/projects/dbt/shop_analytics/target/run_results.json
+[0m20:53:45.776878 [info ] [MainThread]: 
+[0m20:53:45.777044 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:53:45.777178 [info ] [MainThread]: 
+[0m20:53:45.777324 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[0m20:53:45.777556 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m20:53:45.779935 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.91403234, "process_in_blocks": "0", "process_kernel_time": 0.27956, "process_mem_max_rss": "164790272", "process_out_blocks": "0", "process_user_time": 1.395617}
+[0m20:53:45.780235 [debug] [MainThread]: Command `dbt run` succeeded at 20:53:45.780183 after 0.91 seconds
+[0m20:53:45.780431 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b8fc380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1be360>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c477c50>]}
+[0m20:53:45.780627 [debug] [MainThread]: Flushing usage events
+[0m20:53:46.439201 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:54:04.180589 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cbf8290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10dd8fbc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10dd8f8c0>]}
+
+
+============================== 20:54:04.183853 | 31459289-edbb-4e3b-9c17-a565f22cac17 ==============================
+[0m20:54:04.183853 [info ] [MainThread]: Running with dbt=1.11.11
+[0m20:54:04.184255 [debug] [MainThread]: running dbt with arguments {'no_print': 'None', 'profiles_dir': '.', 'warn_error': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': '/Users/emilijapetreska/projects/dbt/shop_analytics/logs', 'empty': 'None', 'debug': 'False', 'introspect': 'True', 'partial_parse': 'True', 'fail_fast': 'False', 'version_check': 'True', 'invocation_command': 'dbt test --profiles-dir .', 'write_json': 'True', 'cache_selected_only': 'False', 'printer_width': '80', 'use_colors': 'True', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'log_format': 'default'}
+[0m20:54:04.374441 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '31459289-edbb-4e3b-9c17-a565f22cac17', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10df501a0>]}
+[0m20:54:04.403672 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '31459289-edbb-4e3b-9c17-a565f22cac17', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10dbe2b70>]}
+[0m20:54:04.406034 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m20:54:04.471807 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m20:54:04.557463 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 2 files changed.
+[0m20:54:04.557897 [debug] [MainThread]: Partial parsing: updated file: shop_analytics://models/staging/schema.yml
+[0m20:54:04.558150 [debug] [MainThread]: Partial parsing: updated file: shop_analytics://models/marts/schema.yml
+[0m20:54:04.810381 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '31459289-edbb-4e3b-9c17-a565f22cac17', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e5cb260>]}
+[0m20:54:04.852932 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/manifest.json
+[0m20:54:04.854527 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/semantic_manifest.json
+[0m20:54:04.866834 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '31459289-edbb-4e3b-9c17-a565f22cac17', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e5c8740>]}
+[0m20:54:04.867086 [info ] [MainThread]: Found 3 models, 2 seeds, 11 data tests, 485 macros
+[0m20:54:04.867256 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '31459289-edbb-4e3b-9c17-a565f22cac17', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e580d40>]}
+[0m20:54:04.868355 [info ] [MainThread]: 
+[0m20:54:04.868531 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m20:54:04.868665 [info ] [MainThread]: 
+[0m20:54:04.868888 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m20:54:04.871439 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_shop_analytics_main'
+[0m20:54:04.902444 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics_main"
+[0m20:54:04.902704 [debug] [ThreadPool]: On list_shop_analytics_main: BEGIN
+[0m20:54:04.902860 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m20:54:04.913535 [debug] [ThreadPool]: SQL status: OK in 0.011 seconds
+[0m20:54:04.913754 [debug] [ThreadPool]: Using duckdb connection "list_shop_analytics_main"
+[0m20:54:04.913933 [debug] [ThreadPool]: On list_shop_analytics_main: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "connection_name": "list_shop_analytics_main"} */
+select
+      'shop_analytics' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'shop_analytics'
+  
+[0m20:54:04.921524 [debug] [ThreadPool]: SQL status: OK in 0.007 seconds
+[0m20:54:04.922729 [debug] [ThreadPool]: On list_shop_analytics_main: ROLLBACK
+[0m20:54:04.923734 [debug] [ThreadPool]: Failed to rollback 'list_shop_analytics_main'
+[0m20:54:04.923917 [debug] [ThreadPool]: On list_shop_analytics_main: Close
+[0m20:54:04.924624 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '31459289-edbb-4e3b-9c17-a565f22cac17', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b2cb9b0>]}
+[0m20:54:04.924880 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:54:04.925023 [debug] [MainThread]: On master: BEGIN
+[0m20:54:04.925151 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:54:04.925426 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:54:04.925568 [debug] [MainThread]: On master: COMMIT
+[0m20:54:04.925702 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:54:04.925827 [debug] [MainThread]: On master: COMMIT
+[0m20:54:04.926001 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:54:04.926137 [debug] [MainThread]: On master: Close
+[0m20:54:04.927654 [debug] [Thread-1 (]: Began running node test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd
+[0m20:54:04.927877 [debug] [Thread-2 (]: Began running node test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901
+[0m20:54:04.928263 [debug] [Thread-3 (]: Began running node test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0
+[0m20:54:04.928445 [debug] [Thread-4 (]: Began running node test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m20:54:04.928113 [info ] [Thread-1 (]: 1 of 11 START test accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders  [RUN]
+[0m20:54:04.928679 [info ] [Thread-2 (]: 2 of 11 START test accepted_values_stg_orders_status__completed__shipped__cancelled__pending  [RUN]
+[0m20:54:04.928868 [info ] [Thread-3 (]: 3 of 11 START test not_null_customer_orders_customer_id ........................ [RUN]
+[0m20:54:04.929050 [info ] [Thread-4 (]: 4 of 11 START test not_null_stg_customers_customer_id .......................... [RUN]
+[0m20:54:04.929259 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_shop_analytics_main, now test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd)
+[0m20:54:04.929495 [debug] [Thread-2 (]: Acquiring new duckdb connection 'test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901'
+[0m20:54:04.929699 [debug] [Thread-3 (]: Acquiring new duckdb connection 'test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0'
+[0m20:54:04.929899 [debug] [Thread-4 (]: Acquiring new duckdb connection 'test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa'
+[0m20:54:04.930068 [debug] [Thread-1 (]: Began compiling node test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd
+[0m20:54:04.930233 [debug] [Thread-2 (]: Began compiling node test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901
+[0m20:54:04.930390 [debug] [Thread-3 (]: Began compiling node test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0
+[0m20:54:04.930544 [debug] [Thread-4 (]: Began compiling node test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m20:54:04.934776 [debug] [Thread-1 (]: Writing injected SQL for node "test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd"
+[0m20:54:04.937334 [debug] [Thread-2 (]: Writing injected SQL for node "test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901"
+[0m20:54:04.941497 [debug] [Thread-3 (]: Writing injected SQL for node "test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0"
+[0m20:54:04.943358 [debug] [Thread-4 (]: Writing injected SQL for node "test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m20:54:04.944081 [debug] [Thread-4 (]: Began executing node test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m20:54:04.944298 [debug] [Thread-3 (]: Began executing node test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0
+[0m20:54:04.944456 [debug] [Thread-1 (]: Began executing node test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd
+[0m20:54:04.950970 [debug] [Thread-2 (]: Began executing node test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901
+[0m20:54:04.953674 [debug] [Thread-4 (]: Writing runtime sql for node "test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m20:54:04.954892 [debug] [Thread-3 (]: Writing runtime sql for node "test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0"
+[0m20:54:04.955986 [debug] [Thread-1 (]: Writing runtime sql for node "test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd"
+[0m20:54:04.958064 [debug] [Thread-2 (]: Writing runtime sql for node "test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901"
+[0m20:54:04.958729 [debug] [Thread-3 (]: Using duckdb connection "test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0"
+[0m20:54:04.958992 [debug] [Thread-1 (]: Using duckdb connection "test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd"
+[0m20:54:04.959232 [debug] [Thread-2 (]: Using duckdb connection "test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901"
+[0m20:54:04.959430 [debug] [Thread-4 (]: Using duckdb connection "test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m20:54:04.959601 [debug] [Thread-3 (]: On test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0: BEGIN
+[0m20:54:04.959837 [debug] [Thread-1 (]: On test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd: BEGIN
+[0m20:54:04.960022 [debug] [Thread-2 (]: On test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901: BEGIN
+[0m20:54:04.960184 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa: BEGIN
+[0m20:54:04.960344 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m20:54:04.960503 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:54:04.960652 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m20:54:04.960814 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m20:54:04.961307 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.961470 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.961846 [debug] [Thread-3 (]: Using duckdb connection "test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0"
+[0m20:54:04.962056 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.962251 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.962463 [debug] [Thread-1 (]: Using duckdb connection "test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd"
+[0m20:54:04.962670 [debug] [Thread-3 (]: On test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select customer_id
+from "shop_analytics"."main"."customer_orders"
+where customer_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:04.962868 [debug] [Thread-2 (]: Using duckdb connection "test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901"
+[0m20:54:04.963033 [debug] [Thread-4 (]: Using duckdb connection "test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa"
+[0m20:54:04.963219 [debug] [Thread-1 (]: On test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        customer_segment as value_field,
+        count(*) as n_records
+
+    from "shop_analytics"."main"."customer_orders"
+    group by customer_segment
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'vip','regular','new','no_orders'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:04.963513 [debug] [Thread-2 (]: On test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        status as value_field,
+        count(*) as n_records
+
+    from "shop_analytics"."main"."stg_orders"
+    group by status
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'completed','shipped','cancelled','pending'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:04.963703 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select customer_id
+from "shop_analytics"."main"."stg_customers"
+where customer_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:04.965707 [debug] [Thread-4 (]: SQL status: OK in 0.002 seconds
+[0m20:54:04.965987 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m20:54:04.968193 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa: ROLLBACK
+[0m20:54:04.968986 [debug] [Thread-3 (]: On test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0: ROLLBACK
+[0m20:54:04.969250 [debug] [Thread-2 (]: SQL status: OK in 0.005 seconds
+[0m20:54:04.969460 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m20:54:04.969897 [debug] [Thread-4 (]: Failed to rollback 'test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa'
+[0m20:54:04.970357 [debug] [Thread-3 (]: Failed to rollback 'test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0'
+[0m20:54:04.970579 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa: Close
+[0m20:54:04.970768 [debug] [Thread-3 (]: On test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0: Close
+[0m20:54:04.971397 [debug] [Thread-2 (]: On test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901: ROLLBACK
+[0m20:54:04.971954 [debug] [Thread-1 (]: On test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd: ROLLBACK
+[0m20:54:04.972283 [info ] [Thread-4 (]: 4 of 11 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.04s]
+[0m20:54:04.972552 [info ] [Thread-3 (]: 3 of 11 PASS not_null_customer_orders_customer_id .............................. [[32mPASS[0m in 0.04s]
+[0m20:54:04.972990 [debug] [Thread-2 (]: Failed to rollback 'test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901'
+[0m20:54:04.973527 [debug] [Thread-1 (]: Failed to rollback 'test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd'
+[0m20:54:04.973838 [debug] [Thread-4 (]: Finished running node test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa
+[0m20:54:04.974144 [debug] [Thread-3 (]: Finished running node test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0
+[0m20:54:04.974350 [debug] [Thread-2 (]: On test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901: Close
+[0m20:54:04.974525 [debug] [Thread-1 (]: On test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd: Close
+[0m20:54:04.974723 [debug] [Thread-4 (]: Began running node test.shop_analytics.not_null_stg_customers_email.d7cf761533
+[0m20:54:04.974949 [debug] [Thread-3 (]: Began running node test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5
+[0m20:54:04.975234 [info ] [Thread-2 (]: 2 of 11 PASS accepted_values_stg_orders_status__completed__shipped__cancelled__pending  [[32mPASS[0m in 0.05s]
+[0m20:54:04.975472 [info ] [Thread-1 (]: 1 of 11 PASS accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders  [[32mPASS[0m in 0.05s]
+[0m20:54:04.975706 [info ] [Thread-4 (]: 5 of 11 START test not_null_stg_customers_email ................................ [RUN]
+[0m20:54:04.976199 [debug] [Thread-2 (]: Finished running node test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901
+[0m20:54:04.975952 [info ] [Thread-3 (]: 6 of 11 START test not_null_stg_orders_customer_id ............................. [RUN]
+[0m20:54:04.976473 [debug] [Thread-1 (]: Finished running node test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd
+[0m20:54:04.976726 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.shop_analytics.not_null_stg_customers_customer_id.e2cfb1f9aa, now test.shop_analytics.not_null_stg_customers_email.d7cf761533)
+[0m20:54:04.976936 [debug] [Thread-2 (]: Began running node test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64
+[0m20:54:04.977160 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.shop_analytics.not_null_customer_orders_customer_id.582e6bcaa0, now test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5)
+[0m20:54:04.977364 [debug] [Thread-1 (]: Began running node test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m20:54:04.977556 [debug] [Thread-4 (]: Began compiling node test.shop_analytics.not_null_stg_customers_email.d7cf761533
+[0m20:54:04.977735 [info ] [Thread-2 (]: 7 of 11 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m20:54:04.977919 [debug] [Thread-3 (]: Began compiling node test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5
+[0m20:54:04.978099 [info ] [Thread-1 (]: 8 of 11 START test relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [RUN]
+[0m20:54:04.980393 [debug] [Thread-4 (]: Writing injected SQL for node "test.shop_analytics.not_null_stg_customers_email.d7cf761533"
+[0m20:54:04.980647 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.shop_analytics.accepted_values_stg_orders_status__completed__shipped__cancelled__pending.ba3d5ea901, now test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64)
+[0m20:54:04.982722 [debug] [Thread-3 (]: Writing injected SQL for node "test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m20:54:04.982970 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.shop_analytics.accepted_values_customer_orders_customer_segment__vip__regular__new__no_orders.9e0c33bcfd, now test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500)
+[0m20:54:04.983241 [debug] [Thread-2 (]: Began compiling node test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64
+[0m20:54:04.983527 [debug] [Thread-1 (]: Began compiling node test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m20:54:04.985790 [debug] [Thread-2 (]: Writing injected SQL for node "test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64"
+[0m20:54:04.988354 [debug] [Thread-1 (]: Writing injected SQL for node "test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m20:54:04.988700 [debug] [Thread-4 (]: Began executing node test.shop_analytics.not_null_stg_customers_email.d7cf761533
+[0m20:54:04.988902 [debug] [Thread-3 (]: Began executing node test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5
+[0m20:54:04.990333 [debug] [Thread-4 (]: Writing runtime sql for node "test.shop_analytics.not_null_stg_customers_email.d7cf761533"
+[0m20:54:04.991683 [debug] [Thread-3 (]: Writing runtime sql for node "test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m20:54:04.991899 [debug] [Thread-2 (]: Began executing node test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64
+[0m20:54:04.992170 [debug] [Thread-1 (]: Began executing node test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m20:54:04.993444 [debug] [Thread-2 (]: Writing runtime sql for node "test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64"
+[0m20:54:04.994634 [debug] [Thread-1 (]: Writing runtime sql for node "test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m20:54:04.994882 [debug] [Thread-4 (]: Using duckdb connection "test.shop_analytics.not_null_stg_customers_email.d7cf761533"
+[0m20:54:04.995221 [debug] [Thread-3 (]: Using duckdb connection "test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m20:54:04.995524 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_email.d7cf761533: BEGIN
+[0m20:54:04.995762 [debug] [Thread-3 (]: On test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5: BEGIN
+[0m20:54:04.996003 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:54:04.996188 [debug] [Thread-2 (]: Using duckdb connection "test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64"
+[0m20:54:04.996395 [debug] [Thread-1 (]: Using duckdb connection "test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m20:54:04.996569 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:54:04.996884 [debug] [Thread-2 (]: On test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64: BEGIN
+[0m20:54:04.997074 [debug] [Thread-1 (]: On test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: BEGIN
+[0m20:54:04.997250 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.997474 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:54:04.997644 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m20:54:04.997811 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.997961 [debug] [Thread-4 (]: Using duckdb connection "test.shop_analytics.not_null_stg_customers_email.d7cf761533"
+[0m20:54:04.998375 [debug] [Thread-3 (]: Using duckdb connection "test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5"
+[0m20:54:04.998575 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.998760 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:54:04.998924 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_email.d7cf761533: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.not_null_stg_customers_email.d7cf761533"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select email
+from "shop_analytics"."main"."stg_customers"
+where email is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:04.999123 [debug] [Thread-3 (]: On test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select customer_id
+from "shop_analytics"."main"."stg_orders"
+where customer_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:04.999300 [debug] [Thread-1 (]: Using duckdb connection "test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"
+[0m20:54:04.999462 [debug] [Thread-2 (]: Using duckdb connection "test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64"
+[0m20:54:04.999797 [debug] [Thread-1 (]: On test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select customer_id as from_field
+    from "shop_analytics"."main"."stg_orders"
+    where customer_id is not null
+),
+
+parent as (
+    select customer_id as to_field
+    from "shop_analytics"."main"."stg_customers"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:05.000035 [debug] [Thread-2 (]: On test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_id
+from "shop_analytics"."main"."stg_orders"
+where order_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:05.000257 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.000644 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.001439 [debug] [Thread-3 (]: On test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5: ROLLBACK
+[0m20:54:05.001680 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.002370 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_email.d7cf761533: ROLLBACK
+[0m20:54:05.002854 [debug] [Thread-3 (]: Failed to rollback 'test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5'
+[0m20:54:05.003336 [debug] [Thread-4 (]: Failed to rollback 'test.shop_analytics.not_null_stg_customers_email.d7cf761533'
+[0m20:54:05.003997 [debug] [Thread-2 (]: On test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64: ROLLBACK
+[0m20:54:05.004173 [debug] [Thread-3 (]: On test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5: Close
+[0m20:54:05.004343 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m20:54:05.004503 [debug] [Thread-4 (]: On test.shop_analytics.not_null_stg_customers_email.d7cf761533: Close
+[0m20:54:05.004970 [debug] [Thread-2 (]: Failed to rollback 'test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64'
+[0m20:54:05.005249 [info ] [Thread-3 (]: 6 of 11 PASS not_null_stg_orders_customer_id ................................... [[32mPASS[0m in 0.03s]
+[0m20:54:05.005694 [debug] [Thread-2 (]: On test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64: Close
+[0m20:54:05.006285 [debug] [Thread-1 (]: On test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: ROLLBACK
+[0m20:54:05.005558 [info ] [Thread-4 (]: 5 of 11 PASS not_null_stg_customers_email ...................................... [[32mPASS[0m in 0.03s]
+[0m20:54:05.006662 [debug] [Thread-3 (]: Finished running node test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5
+[0m20:54:05.006979 [info ] [Thread-2 (]: 7 of 11 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.03s]
+[0m20:54:05.007505 [debug] [Thread-1 (]: Failed to rollback 'test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500'
+[0m20:54:05.007775 [debug] [Thread-4 (]: Finished running node test.shop_analytics.not_null_stg_customers_email.d7cf761533
+[0m20:54:05.008009 [debug] [Thread-3 (]: Began running node test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce
+[0m20:54:05.008340 [debug] [Thread-2 (]: Finished running node test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64
+[0m20:54:05.008549 [debug] [Thread-1 (]: On test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500: Close
+[0m20:54:05.008792 [debug] [Thread-4 (]: Began running node test.shop_analytics.unique_stg_customers_customer_id.c7614daada
+[0m20:54:05.009024 [info ] [Thread-3 (]: 9 of 11 START test unique_customer_orders_customer_id .......................... [RUN]
+[0m20:54:05.009246 [debug] [Thread-2 (]: Began running node test.shop_analytics.unique_stg_orders_order_id.e3b841c71a
+[0m20:54:05.009873 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.shop_analytics.not_null_stg_orders_customer_id.af79d5e4b5, now test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce)
+[0m20:54:05.009460 [info ] [Thread-4 (]: 10 of 11 START test unique_stg_customers_customer_id ........................... [RUN]
+[0m20:54:05.009696 [info ] [Thread-1 (]: 8 of 11 PASS relationships_stg_orders_customer_id__customer_id__ref_stg_customers_  [[32mPASS[0m in 0.03s]
+[0m20:54:05.010291 [debug] [Thread-3 (]: Began compiling node test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce
+[0m20:54:05.010097 [info ] [Thread-2 (]: 11 of 11 START test unique_stg_orders_order_id ................................. [RUN]
+[0m20:54:05.010532 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.shop_analytics.not_null_stg_customers_email.d7cf761533, now test.shop_analytics.unique_stg_customers_customer_id.c7614daada)
+[0m20:54:05.010820 [debug] [Thread-1 (]: Finished running node test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500
+[0m20:54:05.014083 [debug] [Thread-3 (]: Writing injected SQL for node "test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce"
+[0m20:54:05.014336 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.shop_analytics.not_null_stg_orders_order_id.81cfe2fe64, now test.shop_analytics.unique_stg_orders_order_id.e3b841c71a)
+[0m20:54:05.014588 [debug] [Thread-4 (]: Began compiling node test.shop_analytics.unique_stg_customers_customer_id.c7614daada
+[0m20:54:05.014925 [debug] [Thread-2 (]: Began compiling node test.shop_analytics.unique_stg_orders_order_id.e3b841c71a
+[0m20:54:05.017662 [debug] [Thread-4 (]: Writing injected SQL for node "test.shop_analytics.unique_stg_customers_customer_id.c7614daada"
+[0m20:54:05.019827 [debug] [Thread-2 (]: Writing injected SQL for node "test.shop_analytics.unique_stg_orders_order_id.e3b841c71a"
+[0m20:54:05.020126 [debug] [Thread-3 (]: Began executing node test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce
+[0m20:54:05.021464 [debug] [Thread-3 (]: Writing runtime sql for node "test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce"
+[0m20:54:05.021735 [debug] [Thread-4 (]: Began executing node test.shop_analytics.unique_stg_customers_customer_id.c7614daada
+[0m20:54:05.023186 [debug] [Thread-4 (]: Writing runtime sql for node "test.shop_analytics.unique_stg_customers_customer_id.c7614daada"
+[0m20:54:05.023472 [debug] [Thread-2 (]: Began executing node test.shop_analytics.unique_stg_orders_order_id.e3b841c71a
+[0m20:54:05.024724 [debug] [Thread-2 (]: Writing runtime sql for node "test.shop_analytics.unique_stg_orders_order_id.e3b841c71a"
+[0m20:54:05.024983 [debug] [Thread-3 (]: Using duckdb connection "test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce"
+[0m20:54:05.025249 [debug] [Thread-3 (]: On test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce: BEGIN
+[0m20:54:05.025460 [debug] [Thread-4 (]: Using duckdb connection "test.shop_analytics.unique_stg_customers_customer_id.c7614daada"
+[0m20:54:05.025648 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m20:54:05.025835 [debug] [Thread-4 (]: On test.shop_analytics.unique_stg_customers_customer_id.c7614daada: BEGIN
+[0m20:54:05.026102 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m20:54:05.026281 [debug] [Thread-2 (]: Using duckdb connection "test.shop_analytics.unique_stg_orders_order_id.e3b841c71a"
+[0m20:54:05.026515 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.026699 [debug] [Thread-2 (]: On test.shop_analytics.unique_stg_orders_order_id.e3b841c71a: BEGIN
+[0m20:54:05.026866 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.027048 [debug] [Thread-3 (]: Using duckdb connection "test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce"
+[0m20:54:05.027239 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m20:54:05.027432 [debug] [Thread-4 (]: Using duckdb connection "test.shop_analytics.unique_stg_customers_customer_id.c7614daada"
+[0m20:54:05.027619 [debug] [Thread-3 (]: On test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    customer_id as unique_field,
+    count(*) as n_records
+
+from "shop_analytics"."main"."customer_orders"
+where customer_id is not null
+group by customer_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:05.027905 [debug] [Thread-4 (]: On test.shop_analytics.unique_stg_customers_customer_id.c7614daada: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.unique_stg_customers_customer_id.c7614daada"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    customer_id as unique_field,
+    count(*) as n_records
+
+from "shop_analytics"."main"."stg_customers"
+where customer_id is not null
+group by customer_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:05.028120 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.028463 [debug] [Thread-2 (]: Using duckdb connection "test.shop_analytics.unique_stg_orders_order_id.e3b841c71a"
+[0m20:54:05.028648 [debug] [Thread-2 (]: On test.shop_analytics.unique_stg_orders_order_id.e3b841c71a: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "shop_analytics", "target_name": "dev", "node_id": "test.shop_analytics.unique_stg_orders_order_id.e3b841c71a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    order_id as unique_field,
+    count(*) as n_records
+
+from "shop_analytics"."main"."stg_orders"
+where order_id is not null
+group by order_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m20:54:05.030075 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m20:54:05.030337 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m20:54:05.030558 [debug] [Thread-4 (]: SQL status: OK in 0.002 seconds
+[0m20:54:05.031321 [debug] [Thread-2 (]: On test.shop_analytics.unique_stg_orders_order_id.e3b841c71a: ROLLBACK
+[0m20:54:05.032061 [debug] [Thread-3 (]: On test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce: ROLLBACK
+[0m20:54:05.032806 [debug] [Thread-4 (]: On test.shop_analytics.unique_stg_customers_customer_id.c7614daada: ROLLBACK
+[0m20:54:05.033350 [debug] [Thread-2 (]: Failed to rollback 'test.shop_analytics.unique_stg_orders_order_id.e3b841c71a'
+[0m20:54:05.033804 [debug] [Thread-3 (]: Failed to rollback 'test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce'
+[0m20:54:05.034235 [debug] [Thread-4 (]: Failed to rollback 'test.shop_analytics.unique_stg_customers_customer_id.c7614daada'
+[0m20:54:05.034401 [debug] [Thread-2 (]: On test.shop_analytics.unique_stg_orders_order_id.e3b841c71a: Close
+[0m20:54:05.034587 [debug] [Thread-3 (]: On test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce: Close
+[0m20:54:05.034784 [debug] [Thread-4 (]: On test.shop_analytics.unique_stg_customers_customer_id.c7614daada: Close
+[0m20:54:05.035126 [info ] [Thread-2 (]: 11 of 11 PASS unique_stg_orders_order_id ....................................... [[32mPASS[0m in 0.02s]
+[0m20:54:05.035415 [info ] [Thread-3 (]: 9 of 11 PASS unique_customer_orders_customer_id ................................ [[32mPASS[0m in 0.03s]
+[0m20:54:05.035906 [debug] [Thread-2 (]: Finished running node test.shop_analytics.unique_stg_orders_order_id.e3b841c71a
+[0m20:54:05.035701 [info ] [Thread-4 (]: 10 of 11 PASS unique_stg_customers_customer_id ................................. [[32mPASS[0m in 0.03s]
+[0m20:54:05.036210 [debug] [Thread-3 (]: Finished running node test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce
+[0m20:54:05.036487 [debug] [Thread-4 (]: Finished running node test.shop_analytics.unique_stg_customers_customer_id.c7614daada
+[0m20:54:05.037190 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:54:05.037351 [debug] [MainThread]: On master: BEGIN
+[0m20:54:05.037477 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m20:54:05.037698 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:54:05.037827 [debug] [MainThread]: On master: COMMIT
+[0m20:54:05.037954 [debug] [MainThread]: Using duckdb connection "master"
+[0m20:54:05.038089 [debug] [MainThread]: On master: COMMIT
+[0m20:54:05.038312 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m20:54:05.038520 [debug] [MainThread]: On master: Close
+[0m20:54:05.038718 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m20:54:05.038872 [debug] [MainThread]: Connection 'test.shop_analytics.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500' was properly closed.
+[0m20:54:05.039008 [debug] [MainThread]: Connection 'test.shop_analytics.unique_stg_orders_order_id.e3b841c71a' was properly closed.
+[0m20:54:05.039139 [debug] [MainThread]: Connection 'test.shop_analytics.unique_customer_orders_customer_id.0e9f6da4ce' was properly closed.
+[0m20:54:05.039255 [debug] [MainThread]: Connection 'test.shop_analytics.unique_stg_customers_customer_id.c7614daada' was properly closed.
+[0m20:54:05.039403 [info ] [MainThread]: 
+[0m20:54:05.039556 [info ] [MainThread]: Finished running 11 data tests in 0 hours 0 minutes and 0.17 seconds (0.17s).
+[0m20:54:05.040374 [debug] [MainThread]: Command end result
+[0m20:54:05.054625 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/manifest.json
+[0m20:54:05.055523 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/emilijapetreska/projects/dbt/shop_analytics/target/semantic_manifest.json
+[0m20:54:05.059181 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/emilijapetreska/projects/dbt/shop_analytics/target/run_results.json
+[0m20:54:05.059351 [info ] [MainThread]: 
+[0m20:54:05.059524 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m20:54:05.059669 [info ] [MainThread]: 
+[0m20:54:05.059833 [info ] [MainThread]: Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=11
+[0m20:54:05.062260 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 0.92393035, "process_in_blocks": "0", "process_kernel_time": 0.28865, "process_mem_max_rss": "164806656", "process_out_blocks": "0", "process_user_time": 1.432121}
+[0m20:54:05.062469 [debug] [MainThread]: Command `dbt test` succeeded at 20:54:05.062435 after 0.92 seconds
+[0m20:54:05.062644 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10dad2b40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10dd8fda0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10db35df0>]}
+[0m20:54:05.062818 [debug] [MainThread]: Flushing usage events
+[0m20:54:05.602105 [debug] [MainThread]: An error was encountered while trying to flush usage events
